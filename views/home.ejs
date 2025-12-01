@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include("partials/head.ejs") %>
+        <link rel="stylesheet" href="/css/styles.css">
+        <title>Admin Home</title>
+</head>
+
+<body>
+    <%- include("partials/nav.ejs") %>
+
+        <div class="container py-5">
+
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+
+                    <div class="card admin-card">
+                        <div class="card-body text-center p-4">
+                            <div class="admin-header">
+                                <h1 class="admin-title">Famous Quotes Admin</h1>
+                                <p class="admin-subtitle">Choose an action below</p>
+                            </div>
+
+                            <div class="d-grid gap-3">
+
+                                <a href="/authors" class="btn btn-primary btn-lg">
+                                    View Authors
+                                </a>
+
+                                <a href="/addAuthor" class="btn btn-outline-primary btn-lg">
+                                    Add New Author
+                                </a>
+
+                                <a href="/quotes" class="btn btn-primary btn-lg">
+                                    View Quotes
+                                </a>
+
+                                <a href="/newQuote" class="btn btn-outline-primary btn-lg">
+                                    Add New Quote
+                                </a>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <p class="footer-text text-center mt-4">
+                        Admin Page • CST336 • Estrella Ortiz & René Reyes
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+</body>
+
+</html>

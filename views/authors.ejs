@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include("partials/head.ejs") %>
+        <link rel="stylesheet" href="/css/styles.css">
+        <title>Authors</title>
+</head>
+
+<body>
+    <%- include("partials/nav.ejs") %>
+
+        <div class="container py-5">
+
+            <div class="page-header text-center mb-4">
+                <h2 class="page-title">Update / Delete Authors</h2>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+
+                    <% authors.forEach(i=> { %>
+                        <div class="card author-card mb-3">
+                            <div class="card-body">
+
+                                <div class="row align-items-center">
+
+                                    <div class="col-md-6">
+                                        <p class="author-id mb-1">ID: <%= i.authorId %>
+                                        </p>
+                                        <h5 class="author-name mb-0">
+                                            <%= i.firstName %>
+                                                <%= i.lastName %>
+                                        </h5>
+                                    </div>
+                                    <div class="col-md-6 text-md-end mt-3 mt-md-0">
+
+                                        <a href="/updateAuthor?authorId=<%= i.authorId %>"
+                                            class="btn btn-outline-primary btn-sm me-2">
+                                            Update
+                                        </a>
+
+                                        <a href="/deleteAuthor?authorId=<%= i.authorId %>" class="btn btn-danger btn-sm"
+                                            onclick="return confirm('Delete this author?');">
+                                            Delete
+                                        </a>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+                        <% }) %>
+
+                </div>
+                <p class="footer-text text-center mt-4">
+                    Admin Page • CST336 • Estrella Ortiz & René Reyes
+                </p>
+
+            </div>
+        </div>
+
+</body>
+
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include("partials/head.ejs") %>
+        <link rel="stylesheet" href="/css/styles.css">
+        <title>New Quote</title>
+</head>
+
+<body>
+    <%- include("partials/nav.ejs") %>
+
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-md-7 col-lg-5">
+
+                    <div class="card form-card">
+                        <div class="card-body p-4">
+
+                            <div class="form-header">
+                                <h2 class="form-title">Add New Quote</h2>
+                            </div>
+
+                            <form action="/newQuote" method="POST">
+
+                                <div class="mb-3">
+                                    <label class="form-label">Quote</label>
+                                    <textarea name="quote" class="form-control" rows="4"
+                                        placeholder="Enter the quote here..." required></textarea>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Author</label>
+                                    <select name="authorId" class="form-select" required>
+                                        <option value="">-- Select Author --</option>
+                                        <% authors.forEach(a=> { %>
+                                            <option value="<%= a.authorId %>">
+                                                <%= a.firstName %>
+                                                    <%= a.lastName %>
+                                            </option>
+                                            <% }) %>
+                                    </select>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label class="form-label">Category</label>
+                                    <select name="category" class="form-select" required>
+                                        <option value="">-- Select Category --</option>
+                                        <% categories.forEach(c=> { %>
+                                            <option value="<%= c.category %>">
+                                                <%= c.category %>
+                                            </option>
+                                            <% }) %>
+                                    </select>
+                                </div>
+
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-submit">
+                                        Add Quote
+                                    </button>
+                                </div>
+
+                            </form>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+</body>
+
+</html>

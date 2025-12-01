@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include("partials/head.ejs") %>
+        <link rel="stylesheet" href="/css/styles.css">
+        <title>Update Author</title>
+</head>
+
+<body>
+    <%- include("partials/nav.ejs") %>
+
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-md-7 col-lg-5">
+
+                    <div class="card form-card">
+                        <div class="card-body p-4">
+
+                            <div class="form-header">
+                                <h2 class="form-title">Update Author</h2>
+                            </div>
+
+                            <div class="author-info mb-4">
+                                <p class="mb-1"><strong>Current Author:</strong></p>
+                                <p class="text-muted mb-0">
+                                    <%= authorInfo[0].firstName %>
+                                        <%= authorInfo[0].lastName %>
+                                            <% if (authorInfo[0].dob) { %>
+                                                • <%= authorInfo[0].dob %>
+                                                    <% } %>
+                                </p>
+                            </div>
+
+                            <form action="/updateAuthor" method="POST">
+                                <input type="hidden" name="authorId" value="<%= authorInfo[0].authorId %>">
+
+                                <div class="mb-3">
+                                    <label class="form-label">First Name</label>
+                                    <input type="text" class="form-control" name="fn"
+                                        value="<%= authorInfo[0].firstName %>" placeholder="Enter first name" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" name="ln"
+                                        value="<%= authorInfo[0].lastName %>" placeholder="Enter last name" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Date of Birth</label>
+                                    <input type="date" class="form-control" name="dob"
+                                        value="<%= authorInfo[0].dob ? authorInfo[0].dob.toISOString ? authorInfo[0].dob.toISOString().slice(0,10) : authorInfo[0].dob.toString().slice(0,10) : '' %>">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label d-block">Sex</label>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="sx" value="M" id="male"
+                                            <%=authorInfo[0].sex==='M' ? 'checked' : '' %>>
+                                        <label class="form-check-label" for="male">Male</label>
+                                    </div>
+
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="sx" value="F" id="female"
+                                            <%=authorInfo[0].sex==='F' ? 'checked' : '' %>>
+                                        <label class="form-check-label" for="female">Female</label>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label class="form-label">Biography</label>
+                                    <textarea class="form-control" name="bio" rows="4"
+                                        placeholder="Enter author biography"><%= authorInfo[0].bio || '' %></textarea>
+                                </div>
+
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-submit">
+                                        Update Author
+                                    </button>
+                                </div>
+
+                            </form>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+</body>
+
+</html>

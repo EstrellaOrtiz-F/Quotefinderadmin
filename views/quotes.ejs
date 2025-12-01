@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include("partials/head.ejs") %>
+        <link rel="stylesheet" href="/css/styles.css">
+        <title>Quotes</title>
+</head>
+
+<body>
+    <%- include("partials/nav.ejs") %>
+
+        <div class="container py-5">
+
+            <div class="page-header text-center mb-4">
+                <h2 class="page-title">Update / Delete Quotes</h2>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+
+                    <% for (let i of quotes) { %>
+                        <div class="card quote-card mb-3">
+                            <div class="card-body">
+
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <p class="quote-id mb-2">ID: <%= i.quoteId %>
+                                        </p>
+                                        <p class="quote-text mb-2">"<%= i.quote %>"</p>
+                                        <p class="quote-author mb-1">
+                                            <strong>Author:</strong>
+                                            <%= i.firstName %>
+                                                <%= i.lastName %>
+                                        </p>
+                                        <p class="quote-category mb-0">
+                                            <strong>Category:</strong>
+                                            <%= i.categoryName %>
+                                        </p>
+                                    </div>
+
+                                    <div
+                                        class="col-md-4 text-md-end mt-3 mt-md-0 d-flex flex-column justify-content-center">
+
+                                        <a href="/updateQuote?quoteId=<%= i.quoteId %>"
+                                            class="btn btn-outline-primary btn-sm mb-2">
+                                            Update
+                                        </a>
+
+                                        <a href="/deleteQuote?quoteId=<%= i.quoteId %>" class="btn btn-danger btn-sm"
+                                            onclick="return confirm('Delete this quote?');">
+                                            Delete
+                                        </a>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+                        <% } %>
+
+                </div>
+            </div>
+        </div>
+</body>
+
+</html>

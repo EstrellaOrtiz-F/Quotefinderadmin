@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include("partials/head.ejs") %>
+        <title>Admin Login</title>
+        <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body class="login-body">
+
+    <div class="login-container">
+        <div class="login-card">
+
+            <div class="login-header">
+                <h1 class="login-title">Admin Login</h1>
+                <p class="login-subtitle">Enter your credentials to continue</p>
+            </div>
+
+            <% if (error) { %>
+                <div class="alert alert-danger error-message" role="alert">
+                    <%= error %>
+                </div>
+                <% } %>
+
+                    <form action="/login" method="POST" class="login-form">
+
+                        <div class="mb-4">
+                            <label for="username" class="form-label">Username</label>
+                            <input type="text" class="form-control login-input" id="username" name="username"
+                                placeholder="Enter your username" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" class="form-control login-input" id="password" name="password"
+                                placeholder="Enter your password" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 login-btn">
+                            Login
+                        </button>
+
+                    </form>
+
+        </div>
+
+        <p class="login-footer">
+            CST336 Estrella Ortiz & René Reyes
+        </p>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include("partials/head.ejs") %>
+        <link rel="stylesheet" href="/css/styles.css">
+        <title>Add Author</title>
+</head>
+
+<body>
+    <%- include("partials/nav.ejs") %>
+
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-md-7 col-lg-5">
+
+                    <div class="card form-card">
+                        <div class="card-body p-4">
+
+                            <div class="form-header">
+                                <h2 class="form-title">Add New Author</h2>
+                            </div>
+
+                            <form action="/addAuthor" method="POST">
+
+                                <div class="mb-3">
+                                    <label class="form-label">First Name</label>
+                                    <input type="text" class="form-control" name="fn" placeholder="Enter first name"
+                                        required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" name="ln" placeholder="Enter last name"
+                                        required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Date of Birth</label>
+                                    <input type="date" class="form-control" name="dob">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label d-block">Sex</label>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="sx" value="M" id="male">
+                                        <label class="form-check-label" for="male">Male</label>
+                                    </div>
+
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="sx" value="F" id="female">
+                                        <label class="form-check-label" for="female">Female</label>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label class="form-label">Biography</label>
+                                    <textarea class="form-control" name="bio" rows="4"
+                                        placeholder="Enter author biography"></textarea>
+                                </div>
+
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-submit">
+                                        Add Author
+                                    </button>
+                                </div>
+
+                            </form>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+</body>
+
+</html>
